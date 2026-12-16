@@ -15,7 +15,7 @@ env:
 jobs:
   library_tests:
     name: ${{ matrix.target.name }} ${{ matrix.channel }}
-    runs-on: ${{ matrix.target.os }}
+    runs-on: ${{ (matrix.target.os == 'macOS-latest') && 'xcode-27' || matrix.target.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -149,7 +149,7 @@ jobs:
 
   msrv_build:
     name: MSRV build ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macOS-latest') && 'xcode-27' || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -166,7 +166,7 @@ jobs:
 
   b3sum_tests:
     name: b3sum ${{ matrix.target.name }} ${{ matrix.channel }}
-    runs-on: ${{ matrix.target.os }}
+    runs-on: ${{ (matrix.target.os == 'macOS-latest') && 'xcode-27' || matrix.target.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -350,7 +350,7 @@ jobs:
   # Note that this jobs builds AArch64 binaries from an x86_64 host.
   build_apple_silicon:
     name: build for Apple Silicon
-    runs-on: macOS-latest
+    runs-on: xcode-27
     strategy:
       fail-fast: false
     steps:
@@ -398,7 +398,7 @@ jobs:
   # CMake build test (Library only).
   cmake_current_build:
     name: CMake ${{ matrix.os }} CC=${{ matrix.toolchain.cc }} CXX=${{ matrix.toolchain.cxx }} TBB=${{ matrix.use_tbb }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macOS-latest') && 'xcode-27' || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -496,7 +496,7 @@ jobs:
 
   tbb_rust_bindings_tests:
     name: TBB test bindings ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macOS-latest') && 'xcode-27' || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
