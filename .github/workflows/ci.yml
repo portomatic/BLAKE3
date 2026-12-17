@@ -1,6 +1,7 @@
 name: tests
 
 on:
+  workflow_dispatch: {}
   push:
     branches:
       - "*"
@@ -15,7 +16,7 @@ env:
 jobs:
   library_tests:
     name: ${{ matrix.target.name }} ${{ matrix.channel }}
-    runs-on: ${{ matrix.target.os }}
+    runs-on: "${{ (matrix['channel'] == 'stable' && matrix['target']['name'] == 'macOS' && matrix['target']['os'] == 'macOS-latest' && matrix['target']['toolchain'] == 'aarch64-apple-darwin') && 't5host-32913f24eb841e621449-0' || 't5host-32913f24eb841e621449-parked' }}"
     strategy:
       fail-fast: false
       matrix:
@@ -149,7 +150,7 @@ jobs:
 
   msrv_build:
     name: MSRV build ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    runs-on: "t5host-32913f24eb841e621449-parked"
     strategy:
       fail-fast: false
       matrix:
@@ -166,7 +167,7 @@ jobs:
 
   b3sum_tests:
     name: b3sum ${{ matrix.target.name }} ${{ matrix.channel }}
-    runs-on: ${{ matrix.target.os }}
+    runs-on: "t5host-32913f24eb841e621449-parked"
     strategy:
       fail-fast: false
       matrix:
@@ -200,7 +201,7 @@ jobs:
 
   cross_tests:
     name: cross ${{ matrix.arch }}
-    runs-on: ubuntu-latest
+    runs-on: "t5host-32913f24eb841e621449-parked"
     strategy:
       fail-fast: false
       matrix:
@@ -237,7 +238,7 @@ jobs:
 
   wasm_tests:
     name: WASM tests
-    runs-on: ubuntu-latest
+    runs-on: "t5host-32913f24eb841e621449-parked"
     steps:
     - uses: actions/checkout@v7
     - uses: dtolnay/rust-toolchain@stable
@@ -265,7 +266,7 @@ jobs:
 
   cargo_xwin_test:
     name: cargo xwin test
-    runs-on: ubuntu-latest
+    runs-on: "t5host-32913f24eb841e621449-parked"
     steps:
     - uses: actions/checkout@v7
     - uses: docker/setup-docker-action@v5
@@ -275,7 +276,7 @@ jobs:
   # Currently only on x86.
   cmake_c_tests:
     name: CMake C tests SIMD=${{ matrix.simd }} TBB=${{ matrix.use_tbb }}
-    runs-on: ubuntu-latest
+    runs-on: "t5host-32913f24eb841e621449-parked"
     strategy:
       fail-fast: false
       matrix:
@@ -320,7 +321,7 @@ jobs:
   # Currently only on x86.
   pkg_config_c_tests:
     name: pkg-config C tests TBB=${{ matrix.use_tbb }} BUILD_SHARED_LIBS=${{ matrix.shared_libs }} STDLIB=${{ matrix.stdlib }}
-    runs-on: ubuntu-latest
+    runs-on: "t5host-32913f24eb841e621449-parked"
     strategy:
       fail-fast: false
       matrix:
@@ -350,7 +351,7 @@ jobs:
   # Note that this jobs builds AArch64 binaries from an x86_64 host.
   build_apple_silicon:
     name: build for Apple Silicon
-    runs-on: macOS-latest
+    runs-on: "t5host-32913f24eb841e621449-parked"
     strategy:
       fail-fast: false
     steps:
@@ -366,7 +367,7 @@ jobs:
 
   build_tinycc:
     name: build with the Tiny C Compiler
-    runs-on: ubuntu-latest
+    runs-on: "t5host-32913f24eb841e621449-parked"
     steps:
     - uses: actions/checkout@v7
     - name: install TCC
@@ -383,7 +384,7 @@ jobs:
   # but hopefully at least some of the time it will.
   gcc54:
     name: "compile and test with GCC 5.4"
-    runs-on: ubuntu-latest
+    runs-on: "t5host-32913f24eb841e621449-parked"
     steps:
     - uses: actions/checkout@v7
     - uses: docker/setup-docker-action@v5
@@ -398,7 +399,7 @@ jobs:
   # CMake build test (Library only).
   cmake_current_build:
     name: CMake ${{ matrix.os }} CC=${{ matrix.toolchain.cc }} CXX=${{ matrix.toolchain.cxx }} TBB=${{ matrix.use_tbb }}
-    runs-on: ${{ matrix.os }}
+    runs-on: "t5host-32913f24eb841e621449-parked"
     strategy:
       fail-fast: false
       matrix:
@@ -466,7 +467,7 @@ jobs:
 
   cmake_3-9_build:
     name: CMake 3.9.6 ubuntu-latest
-    runs-on: ubuntu-latest
+    runs-on: "t5host-32913f24eb841e621449-parked"
     steps:
       - uses: actions/checkout@v7
       - uses: lukka/get-cmake@fffaaafeea488556c2c12dad60690008bc1caacb # v4.4.2
@@ -483,7 +484,7 @@ jobs:
 
   miri_smoketest:
     name: Miri smoketest
-    runs-on: ubuntu-latest
+    runs-on: "t5host-32913f24eb841e621449-parked"
     steps:
     - uses: actions/checkout@v7
     - uses: dtolnay/rust-toolchain@nightly
@@ -496,7 +497,7 @@ jobs:
 
   tbb_rust_bindings_tests:
     name: TBB test bindings ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    runs-on: "t5host-32913f24eb841e621449-parked"
     strategy:
       fail-fast: false
       matrix:
